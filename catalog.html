@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — ЭЛ⚡МАСТЕР</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Шапка каталога -->
+  <header class="catalog-header">
+    <a href="index.html" class="logo-link">
+      <h1>
+        ЭЛ
+        <svg class="lightning-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        МАСТЕР
+      </h1>
+    </a>
+    <a href="admin.html" class="admin-link">Вход для админа</a>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="catalog-main">
+    <!-- Фильтры -->
+    <div id="filters-container" class="filters-container"></div>
+    
+    <!-- Сетка товаров -->
+    <div id="products-grid" class="products-grid">
+      <p class="loading">Загрузка товаров...</p>
+    </div>
+  </main>
+
+  <!-- Модальное окно товара -->
+  <div id="product-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="modal-close">&times;</button>
+      <img id="modal-img" src="" alt="" class="modal-image" />
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <div id="modal-brand" class="modal-brand"></div>
+        <div id="modal-price" class="modal-price"></div>
+        
+        <div id="modal-specs" class="modal-specs"></div>
+        
+        <p id="modal-desc" class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="store.js"></script>
+</body>
+</html>

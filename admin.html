@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ — ЭЛ⚡МАСТЕР</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="catalog-header">
+    <h1>
+      ЭЛ
+      <svg class="lightning-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+      МАСТЕР
+    </h1>
+    <a href="catalog.html" class="admin-link">← На витрину</a>
+  </header>
+
+  <main class="catalog-main">
+    <!-- Секция 1: Вход -->
+    <section id="login-section" class="panel">
+      <h2 style="margin-bottom: 20px; font-weight: 800;">Вход для администратора</h2>
+      <form id="login-form">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Пароль" required />
+        <button type="submit" style="margin-top: 10px;">Войти</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </section>
+
+    <!-- Секция 2: Управление -->
+    <section id="admin-section" class="panel hidden">
+      <div class="admin-top">
+        <span id="user-email" style="font-weight: 700;"></span>
+        <button id="logout-btn" class="secondary">Выйти</button>
+      </div>
+
+      <h2 style="margin-top: 20px; font-weight: 800;">Добавить товар</h2>
+      <form id="product-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 100%;">
+        
+        <!-- Основные поля -->
+        <input type="text" id="p-name" placeholder="Название" required style="grid-column: 1 / -1;" />
+        <input type="number" id="p-price" placeholder="Цена (₽)" min="0" step="1" required />
+        <input type="number" id="p-quantity" placeholder="Количество" min="0" step="1" required />
+        <input type="text" id="p-brand" placeholder="Бренд (Makita, Bosch...)" />
+        
+        <select id="p-category" required>
+          <option value="">Выберите категорию...</option>
+          <option value="Электроинструмент">Электроинструмент</option>
+          <option value="Ручной инструмент">Ручной инструмент</option>
+          <option value="Запчасти и расходники">Запчасти и расходники</option>
+        </select>
+
+        <!-- Контейнер для динамических полей -->
+        <div id="dynamic-fields" style="grid-column: 1 / -1; display: contents;">
+            <!-- JS подставит сюда поля в зависимости от категории -->
+        </div>
+
+        <textarea id="p-description" placeholder="Описание (необязательно)" style="grid-column: 1 / -1;"></textarea>
+        
+        <label for="p-image" style="font-size:13px; color:#666; grid-column: 1 / -1; font-weight: 600;">Фото товара:</label>
+        <input type="file" id="p-image" accept="image/*" style="grid-column: 1 / -1;" />
+        
+        <button type="submit" id="submit-btn" style="grid-column: 1 / -1; margin-top: 10px;">Добавить товар</button>
+        <p id="form-error" class="error" style="grid-column: 1 / -1;"></p>
+      </form>
+
+      <h2 style="margin-top: 40px; font-weight: 800;">Список товаров</h2>
+      <div id="admin-products" style="margin-top: 20px;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
